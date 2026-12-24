@@ -44,3 +44,11 @@ Remove this pattern only after moving off automatic Jekyll mode to a custom buil
 3. `jekyll build`
 
 After that migration, we can stop committing `assets/js/vendor/sticky-headings.js` and treat it as generated output.
+
+## Topography Toggle
+
+`@chadonsom/topography-toggle` is delivered the same way, with `npm run sync:topography-toggle`.
+
+`package.json` pins it to a commit on GitHub because 0.4.0 is not on npm yet, and 0.3.1 (the newest version there) would overwrite the vendored file with the old behavior on `npm install`.
+
+Once 0.4.0 is published, go back to the npm version with `npm install @chadonsom/topography-toggle@^0.4.0`, and commit `package.json` and `package-lock.json`.

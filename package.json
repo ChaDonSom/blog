@@ -10,6 +10,6 @@
   },
   "dependencies": {
     "@chadonsom/sticky-headings": "^0.1.1",
-    "@chadonsom/topography-toggle": "^0.3.1"
+    "@chadonsom/topography-toggle": "github:ChaDonSom/topography-toggle#e4b4d9051900b538b811eb94f08c7f92049f9ee7"
   }
 }
