@@ -10,11 +10,7 @@
   var topographyApi = window.TopographyToggle
   if (!topographyApi || typeof topographyApi.bindTopographyToggle !== "function") return
 
-  topographyApi.bindTopographyToggle(root, {
-    onProgress: function () {
-      if (root.classList.contains("is-topography-dragging")) return
-      if (root.classList.contains("is-topography-settling")) return
-      window.dispatchEvent(new Event("scroll"))
-    },
-  })
+  // Bind once, here only: a second binding means two controllers fighting over one scroll position.
+  // The whole sheet of paper moves with the held heading, not just the text on it.
+  topographyApi.bindTopographyToggle(root, { surface: root.closest(".post-shell") })
 })()

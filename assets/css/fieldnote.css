@@ -39,17 +39,7 @@ body {
   --heading-sticky-top-5: 0px;
   --heading-sticky-top-6: 0px;
   --heading-sticky-bg: var(--paper);
-  --topography-anchor-spacer: 0px;
   --heading-indent: 16px;
-}
-
-.post-content.is-topography-anchor-lock {
-  overflow-anchor: none;
-}
-
-.post-content.has-topography-anchor-spacer {
-  padding-top: var(--topography-anchor-spacer);
-  padding-bottom: var(--topography-anchor-spacer);
 }
 
 .post-content h1,
@@ -151,6 +141,11 @@ body {
   transform: scale(calc(1 - (var(--topography-progress) * 0.05)), calc(1 - (var(--topography-progress) * 0.12)));
 }
 
+/* Fully open means unconstrained: a stale measurement (late image or font) must never cut text off. */
+.post-content[data-topography-mode="open"] .topography-segment {
+  max-height: none;
+}
+
 .post-content.is-topography-dragging {
   user-select: none;
 }
@@ -183,15 +178,6 @@ body {
 .post-content h5[data-sticky-active="true"],
 .post-content h6[data-sticky-active="true"] {
   position: sticky;
-}
-
-.post-content.is-topography-dragging h1[data-sticky-active="true"],
-.post-content.is-topography-dragging h2[data-sticky-active="true"],
-.post-content.is-topography-dragging h3[data-sticky-active="true"],
-.post-content.is-topography-dragging h4[data-sticky-active="true"],
-.post-content.is-topography-dragging h5[data-sticky-active="true"],
-.post-content.is-topography-dragging h6[data-sticky-active="true"] {
-  position: static;
 }
 
 /* #region MARK: Headings */
@@ -341,6 +327,11 @@ body {
 }
 
 @media (max-width: 860px) {
+  /* The paper is full-bleed here, so space opened above or below it should look like paper too. */
+  body {
+    background: var(--paper);
+  }
+
   .post-shell {
     margin: 0;
     min-height: 100vh;
